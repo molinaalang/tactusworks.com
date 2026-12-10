@@ -41,10 +41,10 @@
       "description": "A fun score reader. Practise anywhere, nod to turn the page.",
       "icon": "https://tactusworks.com/img/segno.png",
       "page": "https://tactusworks.com/segno/",
-      "platforms": [],
+      "platforms": ["ios"],
       "ios": {
-        "appStoreId": "",
-        "url": ""
+        "appStoreId": "6822251703",
+        "url": "https://apps.apple.com/app/id6822251703"
       },
       "android": {
         "package": "com.tactus.segno",
