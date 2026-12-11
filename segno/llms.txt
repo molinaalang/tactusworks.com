@@ -1,0 +1,41 @@
+# Segno
+
+> Segno (App Store name "Segno: Passage Practice") is a sheet music reader for practice on iPhone and iPad. Photograph the bars you are working on, tap the first and last line, and read them big on the music stand, a few lines at a time. Turn the page with a nod, a tap or your voice, so both hands stay on the instrument.
+
+Made by Tactus Works.
+
+- Platform: iPhone and iPad. Android version coming to Google Play.
+- Price: free to try (5 passages), then one in-app purchase unlocks it for good (US$5.99 in the US). No subscription, no ads.
+- Account: none needed. No analytics.
+- Support: segnohelp@gmail.com
+
+## How it works
+
+1. Snap: use the camera, the document scanner, a photo you already took, or a PDF.
+2. First line: Segno finds each line of music on the device. Tap where the passage starts.
+3. Last line: tap where it ends. Bowings, fingerings and pencil marks come with it, because it reads your own copy.
+4. Practise: turn the phone sideways and read up to three lines at a time, or zoom in to one line and step along it. On iPad and larger tablets you can also read a whole page.
+
+## Turning the page
+
+- Nod: a small chin-lift moves on. Works with glasses. Off until you switch it on.
+- Voice: say "next" (iPhone and iPad). Off until you switch it on.
+- Tap: tap the music.
+- Seven turn styles for the whole-page view on tablets.
+
+## Also in the app
+
+- Metronome with eight drum grooves or a plain click, tap tempo. Raise your eyebrows mid-bar for a drum fill (front camera, on devices with face tracking).
+- Tuner: a sung A from 415 to 446 Hz, or synth and reed organ.
+- Recorder: keeps the last three takes of each passage; star the one to keep.
+- Pen and highlighter; Apple Pencil on iPad. Ink shows in every view.
+- Sections inside a passage, joining separate parts, PDF export with ink.
+- Sync: iCloud between iPhone and iPad (optional).
+- Eight colour schemes and 21 reader backgrounds.
+
+## Pages
+
+- [Home](https://tactusworks.com/segno/): overview, with a working metronome on the page.
+- [Manual](https://tactusworks.com/segno/manual/): how to use each feature.
+- [Privacy policy](https://tactusworks.com/segno/privacy/)
+- App Store: https://apps.apple.com/app/id6822251703

@@ -6,9 +6,9 @@ TempoStep raises the tempo step by step as you practice. It uses the iPhone micr
 
 Made by Tactus Works. Its maker is an orchestral violinist who got tired of stopping mid-passage to reset the metronome by hand.
 
-- Platform: iPhone, iOS 17 or later
+- Platform: iPhone and iPad, iOS 17.6 or later
 - Price: $4.99, paid once. No subscription, no ads.
-- Version: 1.0
+- Version: 2.0
 - Support: tempostepapp@gmail.com
 
 ## How a session runs

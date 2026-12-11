@@ -593,3 +593,9 @@ main > .story {
   .d.hit, .cluster.pop .d.hit { animation: hit 150ms linear !important; }
   .d.silent.hit, .cluster.pop .d.silent.hit { animation: hitSilent 150ms linear !important; }
 }
+
+/* Questions: same layout as the story section, one question per cell. */
+.faq details { max-width: 34em; font-size: 17px; }
+.faq summary { cursor: pointer; font-weight: 600; }
+.faq details p { margin: 8px 0 0; color: var(--t2); }
+.faq .story-body > details { grid-column: auto; }

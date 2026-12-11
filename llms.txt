@@ -1,0 +1,14 @@
+# Tactus Works
+
+> Practice apps for musicians, made by Tactus Works, an independent developer run by an orchestral violinist. Three apps: Tactus, Segno and TempoStep. All are paid once or free to try with a one-time unlock. No subscriptions, no ads, no accounts.
+
+## Apps
+
+- [Tactus](https://tactusworks.com/tactus/): a practice app for music that changes meter. Build a passage bar by bar, in any time signature, with subdivisions, accents and tempo curves, and hear it as a click track. iPhone, iPad and Android. US$9.99 once. Details: https://tactusworks.com/tactus/llms.txt
+- [Segno](https://tactusworks.com/segno/): a hands-free sheet music reader for practice. Photograph a passage, tap its first and last line, and read it a few lines at a time on a phone or tablet. Turn the page with a nod, a tap or your voice. iPhone and iPad; Android coming. Free to try, one-time unlock. Details: https://tactusworks.com/segno/llms.txt
+- [TempoStep](https://tactusworks.com/tempostep/): a metronome that listens. When you stop playing, the tempo steps up on its own. iPhone and iPad. US$4.99 once. Details: https://tactusworks.com/tempostep/llms.txt
+
+## Links
+
+- App list (JSON): https://tactusworks.com/apps.json
+- Sitemap: https://tactusworks.com/sitemap.xml

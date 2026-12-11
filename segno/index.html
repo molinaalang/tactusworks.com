@@ -3,9 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Segno Keeps Time</title>
+<title>Segno: Fun Score Reader</title>
 <meta name="description" content="Photograph the bars that keep tripping you up. Tap the first and last line. Then read them on your phone, on the stand, with both hands on your instrument. Nod, tap or say “next” to move on.">
 <link rel="canonical" href="https://tactusworks.com/segno/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tactus Works">
+<meta property="og:title" content="Segno: Fun Score Reader">
+<meta property="og:description" content="Photograph the bars that keep tripping you up, then read them big on your phone or tablet. Nod, tap or say “next” to move on.">
+<meta property="og:url" content="https://tactusworks.com/segno/">
+<meta property="og:image" content="https://tactusworks.com/shots/segno-clip-poster.jpg">
+<meta property="og:image:width" content="1440">
+<meta property="og:image:height" content="664">
+<meta property="og:image:alt" content="A page of sheet music read sideways on a phone in Segno">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Segno: Passage Practice",
+  "alternateName": "Segno",
+  "operatingSystem": "iOS, iPadOS",
+  "applicationCategory": "MusicApplication",
+  "description": "A sheet music reader for practice. Photograph a passage, tap its first and last line, and read it a few lines at a time on your phone or tablet. Turn the page with a nod, a tap or your voice.",
+  "url": "https://tactusworks.com/segno/",
+  "downloadUrl": "https://apps.apple.com/app/id6822251703",
+  "image": "https://tactusworks.com/img/segno.png",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "description": "Free to try with 5 passages; one in-app purchase unlocks the full app."
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "Tactus Works",
+    "url": "https://tactusworks.com/"
+  }
+}
+</script>
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <style>
@@ -139,6 +174,8 @@ body{overflow-x:clip}
 #c.bgp::before{background:repeating-radial-gradient(circle at 82% 18%,color-mix(in srgb,var(--fg) 8%,transparent) 0 3px,transparent 3px 26px)}
 /* D = Rolling Staff, held still: five wavy lines, a group every 60 px */
 #d.bgp::before{background:color-mix(in srgb,var(--fg) 20%,transparent);-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%2260%22%3E%3Cpolyline%20points%3D%220%2C6.00%205%2C7.04%2010%2C8.00%2015%2C8.83%2020%2C9.46%2025%2C9.86%2030%2C10.00%2035%2C9.86%2040%2C9.46%2045%2C8.83%2050%2C8.00%2055%2C7.04%2060%2C6.00%2065%2C4.96%2070%2C4.00%2075%2C3.17%2080%2C2.54%2085%2C2.14%2090%2C2.00%2095%2C2.14%20100%2C2.54%20105%2C3.17%20110%2C4.00%20115%2C4.96%20120%2C6.00%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.2%22/%3E%3Cpolyline%20points%3D%220%2C14.00%205%2C15.04%2010%2C16.00%2015%2C16.83%2020%2C17.46%2025%2C17.86%2030%2C18.00%2035%2C17.86%2040%2C17.46%2045%2C16.83%2050%2C16.00%2055%2C15.04%2060%2C14.00%2065%2C12.96%2070%2C12.00%2075%2C11.17%2080%2C10.54%2085%2C10.14%2090%2C10.00%2095%2C10.14%20100%2C10.54%20105%2C11.17%20110%2C12.00%20115%2C12.96%20120%2C14.00%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.2%22/%3E%3Cpolyline%20points%3D%220%2C22.00%205%2C23.04%2010%2C24.00%2015%2C24.83%2020%2C25.46%2025%2C25.86%2030%2C26.00%2035%2C25.86%2040%2C25.46%2045%2C24.83%2050%2C24.00%2055%2C23.04%2060%2C22.00%2065%2C20.96%2070%2C20.00%2075%2C19.17%2080%2C18.54%2085%2C18.14%2090%2C18.00%2095%2C18.14%20100%2C18.54%20105%2C19.17%20110%2C20.00%20115%2C20.96%20120%2C22.00%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.2%22/%3E%3Cpolyline%20points%3D%220%2C30.00%205%2C31.04%2010%2C32.00%2015%2C32.83%2020%2C33.46%2025%2C33.86%2030%2C34.00%2035%2C33.86%2040%2C33.46%2045%2C32.83%2050%2C32.00%2055%2C31.04%2060%2C30.00%2065%2C28.96%2070%2C28.00%2075%2C27.17%2080%2C26.54%2085%2C26.14%2090%2C26.00%2095%2C26.14%20100%2C26.54%20105%2C27.17%20110%2C28.00%20115%2C28.96%20120%2C30.00%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.2%22/%3E%3Cpolyline%20points%3D%220%2C38.00%205%2C39.04%2010%2C40.00%2015%2C40.83%2020%2C41.46%2025%2C41.86%2030%2C42.00%2035%2C41.86%2040%2C41.46%2045%2C40.83%2050%2C40.00%2055%2C39.04%2060%2C38.00%2065%2C36.96%2070%2C36.00%2075%2C35.17%2080%2C34.54%2085%2C34.14%2090%2C34.00%2095%2C34.14%20100%2C34.54%20105%2C35.17%20110%2C36.00%20115%2C36.96%20120%2C38.00%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.2%22/%3E%3C/svg%3E") 0 0/120px 60px;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22120%22%20height%3D%2260%22%3E%3Cpolyline%20points%3D%220%2C6.00%205%2C7.04%2010%2C8.00%2015%2C8.83%2020%2C9.46%2025%2C9.86%2030%2C10.00%2035%2C9.86%2040%2C9.46%2045%2C8.83%2050%2C8.00%2055%2C7.04%2060%2C6.00%2065%2C4.96%2070%2C4.00%2075%2C3.17%2080%2C2.54%2085%2C2.14%2090%2C2.00%2095%2C2.14%20100%2C2.54%20105%2C3.17%20110%2C4.00%20115%2C4.96%20120%2C6.00%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.2%22/%3E%3Cpolyline%20points%3D%220%2C14.00%205%2C15.04%2010%2C16.00%2015%2C16.83%2020%2C17.46%2025%2C17.86%2030%2C18.00%2035%2C17.86%2040%2C17.46%2045%2C16.83%2050%2C16.00%2055%2C15.04%2060%2C14.00%2065%2C12.96%2070%2C12.00%2075%2C11.17%2080%2C10.54%2085%2C10.14%2090%2C10.00%2095%2C10.14%20100%2C10.54%20105%2C11.17%20110%2C12.00%20115%2C12.96%20120%2C14.00%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.2%22/%3E%3Cpolyline%20points%3D%220%2C22.00%205%2C23.04%2010%2C24.00%2015%2C24.83%2020%2C25.46%2025%2C25.86%2030%2C26.00%2035%2C25.86%2040%2C25.46%2045%2C24.83%2050%2C24.00%2055%2C23.04%2060%2C22.00%2065%2C20.96%2070%2C20.00%2075%2C19.17%2080%2C18.54%2085%2C18.14%2090%2C18.00%2095%2C18.14%20100%2C18.54%20105%2C19.17%20110%2C20.00%20115%2C20.96%20120%2C22.00%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.2%22/%3E%3Cpolyline%20points%3D%220%2C30.00%205%2C31.04%2010%2C32.00%2015%2C32.83%2020%2C33.46%2025%2C33.86%2030%2C34.00%2035%2C33.86%2040%2C33.46%2045%2C32.83%2050%2C32.00%2055%2C31.04%2060%2C30.00%2065%2C28.96%2070%2C28.00%2075%2C27.17%2080%2C26.54%2085%2C26.14%2090%2C26.00%2095%2C26.14%20100%2C26.54%20105%2C27.17%20110%2C28.00%20115%2C28.96%20120%2C30.00%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.2%22/%3E%3Cpolyline%20points%3D%220%2C38.00%205%2C39.04%2010%2C40.00%2015%2C40.83%2020%2C41.46%2025%2C41.86%2030%2C42.00%2035%2C41.86%2040%2C41.46%2045%2C40.83%2050%2C40.00%2055%2C39.04%2060%2C38.00%2065%2C36.96%2070%2C36.00%2075%2C35.17%2080%2C34.54%2085%2C34.14%2090%2C34.00%2095%2C34.14%20100%2C34.54%20105%2C35.17%20110%2C36.00%20115%2C36.96%20120%2C38.00%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.2%22/%3E%3C/svg%3E") 0 0/120px 60px}
+/* E = the A pattern again, for the questions */
+#e.bgp::before{background:repeating-conic-gradient(from 180deg at 100% 0,color-mix(in srgb,var(--fg) 6%,transparent) 0 2.25deg,transparent 0 4.5deg)}
 /* Fine = Polka: 4 px dots every 24 px */
 #fine.bgp::before{background:radial-gradient(circle,color-mix(in srgb,var(--fg) 16%,transparent) 2px,transparent 2.5px) 0 0/24px 24px}
 .hero .home{justify-self:start;display:inline-flex;align-items:center;gap:.4em;min-height:44px;text-decoration:none;color:inherit}
@@ -146,6 +183,7 @@ body{overflow-x:clip}
 .rdcap.panel{padding:10px 14px}
 .panel{background:var(--card);border:3px solid var(--line);box-shadow:5px 5px 0 var(--line);padding:18px}
 .head.panel{justify-self:start;max-width:720px}
+.qa{max-width:720px}.qa details+details{margin-top:14px;padding-top:14px;border-top:3px solid var(--line)}.qa summary{font:400 1.15rem/1.2 var(--disp);cursor:pointer}.qa details p{margin-top:8px}
 .note{min-height:3em}
 
 /* C: tools */
@@ -372,6 +410,18 @@ footer{padding-block:36px;display:flex;flex-wrap:wrap;gap:16px;align-items:cente
         <p>Each bar this page plays fills a day.</p></div>
       <div><h3>A visitor</h3><p>A stick man drops by your library now and then and walks along the rows. Some days he brings the dog.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="e" class="bgp">
+  <div class="head panel"><div class="mark tick">E</div><h2>Questions.</h2></div>
+  <div class="panel qa">
+    <details><summary>Can I read sheet music on my phone?</summary><p>Yes. Turn the phone sideways and Segno shows up to three lines at a time, big enough to read on a music stand. Or zoom in until one line fills the screen and step along it.</p></details>
+    <details><summary>How do I turn the page without my hands?</summary><p>Nod with a small chin-lift, or say “next” on iPhone and iPad. Both stay off until you switch them on, and nodding works with glasses. Tapping the music works too.</p></details>
+    <details><summary>Will my markings show?</summary><p>Yes. Segno reads your own copy, so bowings, fingerings and pencil marks come with it. You can add more with the pen and highlighter.</p></details>
+    <details><summary>Where does the music come from?</summary><p>The camera, the document scanner, a photo you already took, or a PDF. Segno finds the lines on your device.</p></details>
+    <details><summary>Is it free?</summary><p>You can make 5 passages for free. After that, one purchase unlocks Segno for good. No subscription, no ads, no account.</p></details>
+    <details><summary>Is there an Android version?</summary><p>It's on the way to Google Play. On the App Store, Segno runs on iPhone and iPad.</p></details>
   </div>
 </section>
 
