@@ -4,7 +4,7 @@
 
 TempoStep raises the tempo step by step as you practice. It uses the iPhone microphone to hear when you stop. After a short silence the tempo moves; when you start again, the next tempo is already running.
 
-Made by Alan Molina, an orchestral violinist who got tired of stopping mid-passage to reset the metronome by hand.
+Made by Tactus Works. Its maker is an orchestral violinist who got tired of stopping mid-passage to reset the metronome by hand.
 
 - Platform: iPhone, iOS 17 or later
 - Price: $4.99, paid once. No subscription, no ads.
