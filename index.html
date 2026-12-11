@@ -80,6 +80,13 @@ h2 { margin: 0; font-size: clamp(2.5rem, 10vw, 3.5rem); line-height: .95; }
 .segno .status { opacity: 1; }
 .more { font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
 .tactus .more { color: var(--tactus-accent); }
+/* The whole band opens the app's page: a click anywhere on it follows the "See" link (script below).
+   No stretched overlay: a big layer over the phone made the Tactus band stutter on iPhone. */
+.app { cursor: pointer; }
+.more { color: inherit; }
+.store { margin: 1.25rem 0 0; }
+.badge { display: inline-block; border-radius: .5rem; }
+.badge img { display: block; width: 7.5rem; height: 2.5rem; } /* PNG at 3x, not the SVG: an SVG inside a band that scales each frame gets redrawn each frame (Tactus stuttered). */
 
 /* The phone: whole device, hard shadow tinted from the band, bottom tucked under the band edge. */
 .stage { display: grid; justify-items: center; }
@@ -127,11 +134,41 @@ main li:first-child .app { box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 -1
 /* Desktop hover: the phone lifts off its shadow. */
 .lift { transition: transform .25s cubic-bezier(.23, 1, .32, 1); }
 @media (hover: hover) and (pointer: fine) { .app:hover .lift { transform: translate(-.375rem, -.375rem); } .app:hover .more { text-decoration-thickness: 3px; } }
-.app:focus-visible { outline: 3px solid var(--band-fg); outline-offset: -3px; }
+/* Focus on the "See" link rings the whole band (where :has() works; elsewhere the link keeps its own ring). */
+@supports selector(:has(a)) { .more:focus-visible { outline: none; } .app:has(.more:focus-visible) { outline: 3px solid var(--band-fg); outline-offset: -3px; } }
+.badge:focus-visible { outline: 3px solid var(--band-fg); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .text, .phone { --p: 1 !important; } .app, .stage { --c: 0 !important; } .lift { transition: none; } }
 @media (prefers-reduced-motion: no-preference) { main li .app { will-change: transform; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tactus { box-shadow: inset 0 1px 0 var(--line); } }
 :root[data-theme="dark"] .tactus { box-shadow: inset 0 1px 0 var(--line); }
+/* Where the browser can tie animations to the scroll position (Safari 26+, Chrome 115+), the same effects
+   run as CSS animations on the page's scroll, so they keep pace with momentum scrolling. The script only
+   measures where each band sits (--p0/--p1: entrance, --c0/--c1: being covered, in px of scroll).
+   Elsewhere the script writes --p and --c on every scroll, as before. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .app, .app::after, .stage, .text, .phone, .phone::before {
+      animation-timeline: scroll(root); animation-fill-mode: both; animation-duration: auto; animation-timing-function: linear; }
+    .app { animation-name: lean; animation-range: var(--c0, 0px) var(--c1, 1px); }
+    .app::after { animation-name: shade; animation-range: inherit; }
+    .stage { animation-name: drift; animation-range: var(--c0, 0px) var(--c1, 1px); }
+    main li:last-child .app, main li:last-child .app::after, main li:last-child .stage { animation-name: none; }
+    .text, .phone, .phone::before { animation-range: var(--p0, 0px) var(--p1, 1px); animation-timing-function: cubic-bezier(.33, 1, .68, 1); }
+    .text { animation-name: rise; }
+    .phone::before { animation-name: cast; }
+    .tactus .phone { animation-name: arrive-tactus; }
+    .segno .phone { animation-name: arrive-segno; }
+    .tempostep .phone { animation-name: arrive-tempostep; }
+  }
+}
+@keyframes lean { from { transform: perspective(80rem) rotateX(0deg) scale(1); } to { transform: perspective(80rem) rotateX(9deg) scale(.95); } }
+@keyframes shade { from { opacity: 0; } to { opacity: .85; } }
+@keyframes drift { from { transform: translateY(0); } to { transform: translateY(-2.5rem); } }
+@keyframes rise { from { transform: translateY(1.5rem); } to { transform: translateY(0); } }
+@keyframes cast { from { transform: translate(0, 0); } to { transform: translate(1rem, 1rem); } }
+@keyframes arrive-tactus { from { transform: translateY(5rem) rotate(-7deg); } to { transform: translateY(0) rotate(0deg); } }
+@keyframes arrive-tempostep { from { transform: translateY(5rem) rotate(7deg); } to { transform: translateY(0) rotate(0deg); } }
+@keyframes arrive-segno { from { transform: translateY(3rem) rotate(-12deg) scale(.88); } to { transform: translateY(0) rotate(0deg) scale(1); } }
 
 footer { padding: 1.75rem 0 2.5rem; font-size: .9375rem; color: var(--soft); }
 footer p { margin: 0; }
@@ -161,40 +198,45 @@ footer p { margin: 0; }
 <main>
   <ul>
     <li>
-      <a class="app tactus" href="/tactus/" aria-labelledby="tactus-name tactus-status">
+      <article class="app tactus">
         <div class="wrap row">
           <div class="text">
             <div class="name"><img src="img/tactus.png" alt="" width="52" height="52"><h2 class="display" id="tactus-name">Tactus</h2></div>
             <p class="line">Enter changing metres in seconds, and subdivide every beat exactly.</p>
-            <p class="meta"><span class="status" id="tactus-status">On the App Store</span><span class="more">See Tactus</span></p>
+            <p class="meta"><span class="status" id="tactus-status">On the App Store</span><a class="more" href="/tactus/">See Tactus</a></p>
+            <!-- TODO: App Store link from drafts/first-draft.html; the user will send the final one. -->
+            <p class="store"><a class="badge" href="https://apps.apple.com/app/tactus/id6770496883"><img src="img/app-store-badge.png" alt="Download Tactus on the App Store" width="120" height="40"></a></p>
           </div>
           <div class="stage"><div class="phone"><div class="lift"><video class="screen clip" src="shots/tactus-clip.mp4" poster="shots/tactus-clip-poster.jpg" width="912" height="1982" muted loop playsinline preload="metadata" aria-label="Tactus: a beat in the Warm-up passage becomes a triplet, then three bars play"></video></div></div></div>
         </div>
-      </a>
+      </article>
     </li>
     <li>
-      <a class="app segno" href="/segno/" aria-labelledby="segno-name segno-status">
+      <article class="app segno">
         <div class="wrap row">
           <div class="text">
             <div class="name"><img src="img/segno.png" alt="" width="52" height="52"><h2 class="display" id="segno-name">Segno</h2></div>
             <p class="line">A fun score reader. Practise anywhere, nod to turn the page.</p>
-            <p class="meta"><span class="status" id="segno-status">On the App Store. Android on the way.</span><span class="more">See Segno</span></p>
+            <p class="meta"><span class="status" id="segno-status">On the App Store. Android on the way.</span><a class="more" href="/segno/">See Segno</a></p>
+            <p class="store"><a class="badge" href="https://apps.apple.com/app/id6822251703"><img src="img/app-store-badge.png" alt="Download Segno on the App Store" width="120" height="40"></a></p>
           </div>
           <div class="stage"><div class="phone"><div class="lift"><video class="screen clip" src="shots/segno-clip.mp4" poster="shots/segno-clip-poster.jpg" width="1440" height="664" muted loop playsinline preload="none" aria-label="Segno: a page of Beethoven's Fifth, scrolled, zoomed in and read along, phone on its side"></video></div></div></div>
         </div>
-      </a>
+      </article>
     </li>
     <li>
-      <a class="app tempostep" href="/tempostep/" aria-labelledby="tempostep-name tempostep-status">
+      <article class="app tempostep">
         <div class="wrap row">
           <div class="text">
             <div class="name"><img src="img/tempostep.png" alt="" width="52" height="52"><h2 class="display" id="tempostep-name">TempoStep</h2></div>
             <p class="line">A metronome that listens. Stop playing and the tempo steps up on its own.</p>
-            <p class="meta"><span class="status" id="tempostep-status">On the App Store. Android on the way.</span><span class="more">See TempoStep</span></p>
+            <p class="meta"><span class="status" id="tempostep-status">On the App Store. Android on the way.</span><a class="more" href="/tempostep/">See TempoStep</a></p>
+            <!-- TODO: App Store link from drafts/first-draft.html; the user will send the final one. -->
+            <p class="store"><a class="badge" href="https://apps.apple.com/us/app/tempostep-auto-metronome/id6762228387"><img src="img/app-store-badge.png" alt="Download TempoStep on the App Store" width="120" height="40"></a></p>
           </div>
           <div class="stage"><div class="phone"><div class="lift"><video class="screen clip" src="shots/tempostep-clip.mp4" poster="shots/tempostep-clip-poster.jpg" width="912" height="1976" muted loop playsinline preload="none" aria-label="TempoStep: listening at 120, counting down, stepping up to 125, then 130"></video></div></div></div>
         </div>
-      </a>
+      </article>
     </li>
   </ul>
 </main>
@@ -223,9 +265,45 @@ footer p { margin: 0; }
     if (v._seen && !v._covered) { if (v.paused) { var p = v.play(); if (p) p.catch(function () {}); } }
     else if (!v.paused) v.pause();
   }
+  // Scroll-driven CSS can run the effects itself; then the script only measures.
+  var css = !still && window.CSS && CSS.supports && CSS.supports("animation-timeline: scroll()");
+  var list = document.querySelector("main ul"), starts = [], vh0 = 0;
+  // Where each band starts in the page, counted from the list's top: sticky bands move on screen, so
+  // their on-screen top can't be used for this.
+  // Screen height for all the maths: the small viewport (Safari's toolbar showing), which stays put while
+  // the toolbar shrinks and grows during a scroll. Using innerHeight made every toolbar change move all the
+  // effects at once, which showed as a jump mid-scroll.
+  var probe = document.createElement("div");
+  probe.style.cssText = "position:fixed;left:0;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none";
+  document.body.appendChild(probe);
+  var lastW = 0;
+  function measure() {
+    var vh = probe.offsetHeight || window.innerHeight, y0 = list.getBoundingClientRect().top + window.scrollY, t = y0;
+    vh0 = vh; lastW = window.innerWidth; starts = [];
+    bands.forEach(function (b, i) {
+      var h = b.li.offsetHeight; starts.push(t);
+      put(b.li, "--stick", Math.min(0, vh - h) + "px");
+      if (css) {
+        put(b.a, "--p0", Math.round(t - vh) + "px"); put(b.a, "--p1", Math.round(t - vh * 0.35) + "px");
+        // Covered: from the next band's top entering at the bottom of the screen to reaching the top.
+        put(b.a, "--c0", Math.round(t + h - vh) + "px"); put(b.a, "--c1", Math.round(t + h) + "px");
+      }
+      t += h;
+    });
+  }
   function update() {
     queued = false;
-    var vh = window.innerHeight;
+    if (css) {
+      // Only the clips need the script now: pause one once its band is mostly covered.
+      var y = window.scrollY;
+      bands.forEach(function (b, i) {
+        if (!b.clip || starts[i + 1] === undefined) return;
+        var cov = (y - (starts[i + 1] - vh0)) / vh0 > 0.85;
+        if (b.clip._covered !== cov) { b.clip._covered = cov; sync(b.clip); }
+      });
+      return;
+    }
+    var vh = vh0 || window.innerHeight;
     // Read everything first, then write, so the browser lays out once per frame.
     var m = bands.map(function (b) { return { h: b.li.offsetHeight, top: b.a.getBoundingClientRect().top }; });
     bands.forEach(function (b, i) {
@@ -239,13 +317,18 @@ footer p { margin: 0; }
     });
   }
   function queue() { if (!queued) { queued = true; requestAnimationFrame(update); } }
+  function remeasure() { measure(); update(); }
   window.addEventListener("scroll", queue, { passive: true });
-  window.addEventListener("resize", queue);
+  // Only a width change (turning the phone) moves the bands; the toolbar changing the height doesn't.
+  window.addEventListener("resize", function () { if (window.innerWidth !== lastW || probe.offsetHeight !== vh0) remeasure(); });
+  window.addEventListener("load", remeasure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(remeasure);
+  if ("ResizeObserver" in window) new ResizeObserver(function () { remeasure(); }).observe(list);
   // Coming back with the Back button restores the page from cache: measure again and restart what's in view.
   window.addEventListener("pageshow", function (e) {
-    if (e.persisted) { update(); bands.forEach(function (b) { sync(b.clip); }); }
+    if (e.persisted) { remeasure(); bands.forEach(function (b) { sync(b.clip); }); }
   });
-  update();
+  remeasure();
 
   // Clips: start loading one screen early, play only while 40% in view.
   // If the browser refuses to play (Low Power), the poster (first frame) stays.
@@ -258,6 +341,14 @@ footer p { margin: 0; }
   }, { threshold: 0.4 });
   bands.forEach(function (b) { if (b.clip) { early.observe(b.clip); view.observe(b.clip); } });
 })();
+// A click anywhere on a band opens its page, except on a real link (the badge, or "See" itself).
+// Keyboard and screen readers use the "See" link; this only widens the pointer target.
+document.addEventListener("click", function (e) {
+  if (e.defaultPrevented || e.button !== 0 || e.target.closest("a")) return;
+  var band = e.target.closest(".app"), more = band && band.querySelector(".more");
+  if (!more || (window.getSelection && String(window.getSelection()))) return;
+  if (e.metaKey || e.ctrlKey) window.open(more.href, "_blank"); else location.href = more.href;
+});
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "8805b5622d8545b987d8adc947eb6213"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
